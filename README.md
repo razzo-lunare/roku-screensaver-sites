@@ -13,7 +13,10 @@ The original six public HTML pages and the stylesheet return HTTP 200 and match 
 generated local files byte-for-byte. The Pages deployment succeeded. Hosting
 is verified; policy approval and Roku store readiness remain separate.
 
-The website is a **public review draft**, with no confirmed store availability.
+The original Animated Solar System and EARTH policy pages remain **public review drafts**.
+Animated Stars policies are now approved, effective January 5, 2027; its Store
+version 0.1.26 is available and update 0.1.29 is scheduled for January 5, subject
+to Roku review. The following original draft description applies to the other products.
 Privacy and terms are proposed, have no effective date, and are not approved
 final policies or certification evidence. They visibly say so on every page.
 English only. No download, store listing, price or release date is claimed.
@@ -183,5 +186,9 @@ Refresh these public snapshots from the private app's `publishing/stars/store-li
 `stars-notices.txt`, image `LICENSE.txt`, shared runtime notices and reviewed
 `design/stars` provenance when those sources change. Rebuild and test before
 committing canonical content and generated pages together. The Stars policy
-approval gate is independent of the other products. Effective date and final
-policy approval remain unresolved; publication is a public review draft.
+approval gate is independent of the other products. The publisher approved the
+policy wording and website update on December 30, 2026 local / December 31 UTC,
+with January 5, 2027 effective date. Its pages use final mode; other product
+policies remain drafts. Current public credit snapshots cover the five
+backgrounds in app 0.1.29. No Roku schedule or app fields are changed by this
+website publication. See CONTRIBUTING.md for the mixed-status build workflow.

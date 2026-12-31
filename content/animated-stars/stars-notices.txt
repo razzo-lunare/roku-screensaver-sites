@@ -3,6 +3,8 @@ ESA Hipparcos mission. Hipparcos New Reduction by Floor van Leeuwen (2007), CDS 
 
 Artwork
 Landscapes and constellation figures created for Animated Stars. The terrain foregrounds and menu cover were generated with OpenAI ImageGen from written briefs.
+Snowy Village adapts original Animated Aurora ImageGen artwork into a thin transparent-sky foreground.
+The other three landscapes were refreshed with original ImageGen edits to add warm-lit buildings, realistic surface detail and depth.
 The shooting-star trail reuses original Animated Aurora artwork.
 The constellation stroke is original artwork drawn by the Animated Stars background generator.
 The aurora curtains reuse original Animated Aurora artwork and motion.

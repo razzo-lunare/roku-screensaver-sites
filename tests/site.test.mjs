@@ -15,7 +15,10 @@ test('only static pages and stylesheet enter the Pages webroot; all local links 
   assert.ok(/\.(?:html|css)$|\.nojekyll$/.test(p)||assets.some(a=>p===join(root,'docs',a)));
   if(!p.endsWith('.html'))continue;
   const html=await readFile(p,'utf8');
-  assert.match(html,/Public review draft/);
+  const starsConfig=JSON.parse(await readFile(join(root,'content/animated-stars/publication.json'),'utf8'));
+  if(p.startsWith(join(root,'docs/animated-stars/') )&&starsConfig.website.mode==='final')assert.doesNotMatch(html,/Public review draft/);
+  else if(p===join(root,'docs/index.html')&&starsConfig.website.mode==='final')assert.match(html,/Other product policies remain public review drafts/);
+  else assert.match(html,/Public review draft/);
   assert.match(html,/noindex,nofollow/);
   assert.doesNotMatch(html,/<script\b|<form\b|<iframe\b|\{\{\w+\}\}|TO CONFIRM|not published|\/Users\//i);
   assert.equal((html.match(/<h1\b/g)||[]).length,1);
@@ -126,6 +129,9 @@ test('Animated Stars preserves current copy, complete notices and independent fi
  const copy=JSON.parse(await readFile(join(root,'content/animated-stars/store-copy.json'),'utf8'));
  assert.ok(overview.includes(escape(copy.longDescription)));
  assert.match(overview,/Watch the constellation gently appear\./);
+ assert.match(overview,/0\.1\.26 is available/);
+ assert.match(overview,/0\.1\.29 update is scheduled for January 5, 2027, subject to Roku review/);
+ assert.match(overview,/Snowy Village/);
  assert.match(overview,/promotional artwork · not an app screenshot/);
  const credits=await readFile(join(root,'docs/animated-stars/credits.html'),'utf8');
  for(const file of ['stars-notices.txt','image-notices.txt','runtime-license.txt','asset-provenance.json'])assert.ok(credits.includes(escape(await readFile(join(root,'content/animated-stars',file),'utf8'))),file);
@@ -138,7 +144,7 @@ test('Animated Stars preserves current copy, complete notices and independent fi
  try{
   for(const dir of ['tools','content'])await cp(join(root,dir),join(temp,dir),{recursive:true});
   const path=join(temp,'content/animated-stars/publication.json');
-  const config=JSON.parse(await readFile(path,'utf8'));config.website.mode='final';
+  const config=JSON.parse(await readFile(path,'utf8'));config.website.mode='final';config.website.policyApproval=null;config.reviews.policiesApproved=false;
   await writeFile(path,JSON.stringify(config));
   assert.throws(()=>execFileSync(process.execPath,['tools/build.mjs'],{cwd:temp,stdio:'pipe'}),e=>/Final website blocked: Animated Stars.*publisher policy approval/.test(e.stderr.toString()));
   config.publisherName='Stars Test Publisher';config.supportEmail='stars-test@example.test';config.effectiveDate='2026-11-19';config.website.policyApproval='Isolated test approval';
@@ -149,4 +155,19 @@ test('Animated Stars preserves current copy, complete notices and independent fi
   assert.match(stars,/Effective: 2026-11-19/);assert.match(stars,/Stars Test Publisher/);assert.match(stars,/stars-test@example.test/);assert.doesNotMatch(stars,/Public review draft/);
   const earth=await readFile(join(temp,'docs/earth/privacy.html'),'utf8');assert.match(earth,/Public review draft/);assert.doesNotMatch(earth,/stars-test@example.test/);
  }finally{await rm(temp,{recursive:true,force:true});}
+});
+
+
+test('approved Stars pages have the effective date and no remaining proposed-policy labels',async()=>{
+ const config=JSON.parse(await readFile(join(root,'content/animated-stars/publication.json'),'utf8'));
+ assert.equal(config.website.mode,'final');
+ assert.equal(config.effectiveDate,'2027-01-05');
+ for(const slug of ['index','privacy','terms','support','credits']){
+  const page=await readFile(join(root,'docs/animated-stars',slug+'.html'),'utf8');
+  assert.doesNotMatch(page,/Public review draft|Proposed policy|proposed terms|privacy review|terms review|no effective date/i);
+ }
+ for(const slug of ['privacy','terms']){
+  const page=await readFile(join(root,'docs/animated-stars',slug+'.html'),'utf8');
+  assert.match(page,/Effective: 2027-01-05/);
+ }
 });

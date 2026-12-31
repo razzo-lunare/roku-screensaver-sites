@@ -2,7 +2,7 @@
   "schema": 1,
   "publisherName": "Tom Cocozzello",
   "supportEmail": "thomas.cocozzello@gmail.com",
-  "effectiveDate": null,
+  "effectiveDate": "2027-01-05",
   "hosting": {
     "providerName": "GitHub Pages (GitHub, Inc.)",
     "privacyUrl": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
@@ -21,13 +21,18 @@
   "appName": "Animated Stars",
   "siteBaseUrl": "https://razzo-lunare.github.io/roku-screensaver-sites/animated-stars",
   "reviews": {
-    "policiesApproved": false,
-    "assetRightsReviewed": false,
-    "namesReviewed": false,
-    "languageCoverageReviewed": false
+    "policiesApproved": true,
+    "assetRightsReviewed": true,
+    "namesReviewed": true,
+    "languageCoverageReviewed": true
   },
   "website": {
-    "mode": "review",
-    "policyApproval": null
+    "mode": "final",
+    "policyApproval": "Publisher explicitly approved policy wording and website publication in Codex on December 30, 2026 local / December 31 UTC, following review proposed with January 5, 2027 effective date. Roku release schedule must remain unchanged.",
+    "reviewEvidence": {
+      "assetRightsReviewed": "Reviewed current Stars public notices and provenance against app 0.1.29: original generated/procedural imagery, Hipparcos data public-domain basis and complete MIT notice. Review documents source/distribution basis, not exclusive copyright or legal clearance.",
+      "namesReviewed": "Existing Animated Stars product name and IAU constellation labels retained; no new brand or market. This review is not trademark clearance.",
+      "languageCoverageReviewed": "English website, app settings and notices; existing US/English distribution unchanged."
+    }
   }
 }

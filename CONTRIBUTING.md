@@ -51,3 +51,28 @@ review configuration independent; copying confirmed publisher/support facts
 does not approve its policies. Preserve complete notices and refresh the public
 store-copy/provenance snapshots with app releases. Tests cover Stars policy
 isolation, complete credits, exact current copy and all local links.
+
+
+## Publishing one approved product
+
+Animated Stars was approved independently on December 30, 2026 local, with
+January 5, 2027 as its policy effective date. Its `website.mode` is `final` and
+its public configuration records approval and the scope of asset/name/language
+review. Other products retain their own review status.
+
+1. Update only the approved product's content/configuration. Record the owner's
+   explicit approval and effective date; retain complete notices and provenance.
+2. Run `npm run build` and `npm test` from this checkout. The regular builder
+   enforces all approval gates for every product set to `final`; other products
+   may remain `review`. The all-product `npm run check:release` intentionally
+   continues to fail until every product is approved. Do not change another
+   product's review flags merely to pass that command.
+3. Review `git diff --check` and the generated page changes. Commit source and
+   generated `docs/` together, then use a normal push to the intended `main`.
+4. Verify the Pages deployment for that commit and each changed public page.
+   Approved Stars privacy/terms must show `Effective: 2027-01-05`, with no draft
+   banner. Credits must include Snowy Village and the complete license notices.
+
+No new tools, accounts, permissions, hosting settings or dependency installation
+are required. Publishing these existing website URLs does not require editing
+Roku Dashboard fields. Preserve a scheduled Roku release: such edits cancel it.
